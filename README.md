@@ -1,6 +1,6 @@
 # Decisions
 
-Non-sensitive **architecture and product decision records** I keep while leading platform and AI-adjacent work. If it is customer-specific, confidential, or legally privileged, it does not live here.
+Non-sensitive **architecture and product decision records** for platform and AI-adjacent work. Customer-specific, confidential, or legally privileged material does not belong here.
 
 These documents are written so engineering partners can skim the **why**, not just the **what**.
 
@@ -9,7 +9,7 @@ These documents are written so engineering partners can skim the **why**, not ju
 ## How to read this repository
 
 - `adr/` — short decision records (context → decision → consequences).
-- `templates/` — blank ADR template I reuse on new bets.
+- `templates/` — blank ADR template for new bets.
 
 ---
 

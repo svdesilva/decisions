@@ -2,7 +2,6 @@
 
 - **Status:** Accepted
 - **Date:** 2026-06-09
-- **Owner:** Sandesh de Silva
 
 ## Context
 
