@@ -20,6 +20,7 @@ These documents are written so engineering partners can skim the **why**, not ju
 | [0001](adr/0001-managed-realtime-for-collaboration.md) | Managed realtime vs. self-hosting for collaboration surfaces |
 | [0002](adr/0002-ai-shipping-eval-gates.md) | Minimum evaluation gates before customer-facing AI changes ship |
 | [0003](adr/0003-api-versioning-and-deprecation-comms.md) | Public API versioning and deprecation communications |
+| [0004](adr/0004-agent-tool-access-as-policy.md) | Agent tool access is enforced by a policy file, not the prompt |
 
 ---
 
