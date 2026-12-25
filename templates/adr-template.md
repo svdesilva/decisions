@@ -1,6 +1,6 @@
-# ADR-XXXX — Title
+# ADR NNNN — Title
 
-- **Status:** proposed | accepted | superseded
+- **Status:** Proposed | Accepted | Rejected | Deprecated | Superseded by ADR NNNN
 - **Date:** YYYY-MM-DD
 - **Owner:** name
 

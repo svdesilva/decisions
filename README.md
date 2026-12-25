@@ -10,6 +10,19 @@ These documents are written so engineering partners can skim the **why**, not ju
 
 - `adr/` — short decision records (context → decision → consequences).
 - `templates/` — blank ADR template for new bets.
+- `scripts/` — a zero-dependency check for the records.
+
+## Adding a record
+
+1. Copy [`templates/adr-template.md`](templates/adr-template.md) to `adr/NNNN-short-title.md`, using the next number.
+2. Add a row for it to the index below.
+3. Run the check (Node 20 or later, no install step):
+
+   ```sh
+   node scripts/check-adrs.mjs
+   ```
+
+The check fails if a record is misnumbered, is missing its `# ADR NNNN — Title` heading, a valid **Status** (Proposed, Accepted, Rejected, Deprecated, or Superseded by ADR NNNN) or a **Date**, or a `Context`, `Decision` or `Consequences` section; if it is missing from the index; or if any relative link is broken.
 
 ---
 
