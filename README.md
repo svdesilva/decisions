@@ -9,12 +9,13 @@ These documents are written so engineering partners can skim the **why**, not ju
 ## How to read this repository
 
 - `adr/` — short decision records (context → decision → consequences).
-- `templates/` — blank ADR template for new bets.
+- `docs/` — [how we decide](docs/how-we-decide.md): when a record is required, lightweight vs. full, review timelines, superseding.
+- `templates/` — blank templates for a [full record](templates/adr-template.md) and a [lightweight decision](templates/lightweight-decision.md).
 - `scripts/` — a zero-dependency check for the records.
 
 ## Adding a record
 
-1. Copy [`templates/adr-template.md`](templates/adr-template.md) to `adr/NNNN-short-title.md`, using the next number.
+1. Copy [`templates/adr-template.md`](templates/adr-template.md), or [`templates/lightweight-decision.md`](templates/lightweight-decision.md) for a small, reversible decision, to `adr/NNNN-short-title.md`, using the next number. [How we decide](docs/how-we-decide.md) says which to use and who reviews it.
 2. Add a row for it to the index below.
 3. Run the check (Node 20 or later, no install step):
 
