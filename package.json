@@ -1,0 +1,14 @@
+{
+  "name": "decisions",
+  "private": true,
+  "description": "Architecture and product decision records, with a static reading site.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/check-adrs.mjs",
+    "test": "node --test"
+  }
+}

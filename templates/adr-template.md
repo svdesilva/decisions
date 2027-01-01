@@ -1,8 +1,8 @@
-# ADR-XXXX — Title
+# ADR XXXX — Title
 
 - **Status:** proposed | accepted | superseded
 - **Date:** YYYY-MM-DD
-- **Owner:** name
+- **Owner:** name <!-- optional -->
 
 ## Context
 
@@ -16,6 +16,6 @@ What did we choose?
 
 What improves, what gets harder, and what we will watch in production.
 
-## Alternatives considered
+## Alternatives considered <!-- optional -->
 
 List credible options and why they were not selected.
