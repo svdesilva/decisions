@@ -19,8 +19,8 @@ const FAVICON =
 
 const WORK = [
   ["celesta", "https://celesta-studio.netlify.app"],
-  ["velvetrope", "https://velvetrope.netlify.app"],
-  ["lapse", "https://lapse-demo.netlify.app"],
+  ["velvetrope", "https://velvetrope-ihnv.netlify.app"],
+  ["lapse", "https://lapse-m48t.netlify.app"],
 ];
 /** A headline ends in the magenta full stop, unless it already ends in punctuation. */
 const stop = (text) => (/[.!?]$/.test(text.trim()) ? "" : '<span class="stop">.</span>');
