@@ -7,7 +7,7 @@ const syncTheme = () => {
   const dark = document.documentElement.dataset.theme !== "light";
   theme.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
   // The page theme is explicit (dark unless the visitor chose light), so both media variants follow it.
-  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = dark ? "#0d0c0b" : "#f4f2ec";
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = dark ? "#03031a" : "#f3f1ee";
 };
 theme.addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";

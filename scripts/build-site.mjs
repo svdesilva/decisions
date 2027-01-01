@@ -13,14 +13,14 @@ const REPO = "https://github.com/svdesilva/decisions";
 const AUTHOR = "https://sandeshdesilva.com";
 const CORE = ["context", "decision", "consequences"];
 
-// The SdS monogram: serif S d S with a magenta italic d, on #161513.
+// The SdS monogram: serif S d S with a magenta italic d, on #0a0a24.
 const FAVICON =
-  "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23161513%22/%3E%3Ctext x=%2216%22 y=%2221%22 text-anchor=%22middle%22 font-family=%22ui-serif,New York,Georgia,serif%22 font-size=%2214%22 font-weight=%22500%22 fill=%22%23f5f5f7%22%3ES%3Ctspan font-style=%22italic%22 fill=%22%23e2649d%22%3Ed%3C/tspan%3ES%3C/text%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230a0a24%22/%3E%3Ctext x=%2216%22 y=%2221%22 text-anchor=%22middle%22 font-family=%22ui-serif,New York,Georgia,serif%22 font-size=%2214%22 font-weight=%22500%22 fill=%22%23f5f5f7%22%3ES%3Ctspan font-style=%22italic%22 fill=%22%23e0a590%22%3Ed%3C/tspan%3ES%3C/text%3E%3C/svg%3E";
 
 const WORK = [
   ["celesta", "https://celesta-studio.netlify.app"],
   ["velvetrope", "https://velvetrope-ihnv.netlify.app"],
-  ["lapse", "https://lapse-m48t.netlify.app"],
+  ["lapse", "https://trylapse.netlify.app"],
 ];
 /** A headline ends in the magenta full stop, unless it already ends in punctuation. */
 const stop = (text) => (/[.!?]$/.test(text.trim()) ? "" : '<span class="stop">.</span>');
@@ -64,8 +64,8 @@ function page({ title, description, path, prefix, body, current, site }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#0d0c0b" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#03031a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f1ee" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n<meta property="og:url" content="${esc(canonical)}">\n` : ""}<meta property="og:type" content="${path.startsWith("adr/") ? "article" : "website"}">
 <meta property="og:title" content="${esc(title)}">
@@ -117,6 +117,7 @@ ${body}
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script type="module" src="${prefix}app.js"></script>
+<script src="${prefix}sds-field.js" defer></script>
 </body>
 </html>
 `;
