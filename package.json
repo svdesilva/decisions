@@ -9,6 +9,7 @@
   },
   "scripts": {
     "check": "node scripts/check-adrs.mjs",
+    "site:build": "node scripts/build-site.mjs",
     "test": "node --test"
   }
 }

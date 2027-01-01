@@ -1,0 +1,22 @@
+# The reading site is generated from adr/*.md and templates/ by a
+# dependency-free Node script; nothing to install.
+[build]
+  command = "node scripts/build-site.mjs"
+  publish = "site"
+  # Skip builds and deploy previews when nothing the site is built from has changed.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- adr/ templates/ web/ scripts/ README.md netlify.toml package.json"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+
+# Fonts never change under the same name.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
