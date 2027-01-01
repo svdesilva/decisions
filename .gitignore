@@ -1,0 +1,4 @@
+# Built by scripts/build-site.mjs (Netlify runs it on every deploy).
+/site/
+node_modules/
+.DS_Store
