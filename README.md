@@ -4,7 +4,7 @@ Non-sensitive **architecture and product decision records** for platform and AI-
 
 These documents are written so engineering partners can skim the **why**, not just the **what**.
 
-**Read them on the web:** [svdesilva-decisions.netlify.app](https://svdesilva-decisions.netlify.app/) (suggested address; see [Website](#website)).
+**Read them on the web:** [decisions-402r.netlify.app](https://decisions-402r.netlify.app/) (suggested address; see [Website](#website)).
 
 ---
 

@@ -13,8 +13,17 @@ const REPO = "https://github.com/svdesilva/decisions";
 const AUTHOR = "https://sandeshdesilva.com";
 const CORE = ["context", "decision", "consequences"];
 
+// The SdS monogram: serif S d S with a magenta italic d, on #161513.
 const FAVICON =
-  "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231a1612%22/%3E%3Cpath d=%22M16 25v-8M16 17l-7-8M16 17l7-8%22 stroke=%22%237b97ff%22 stroke-width=%223.2%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2223%22 cy=%229%22 r=%222.6%22 fill=%22%23f5efe6%22/%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23161513%22/%3E%3Ctext x=%2216%22 y=%2221%22 text-anchor=%22middle%22 font-family=%22ui-serif,New York,Georgia,serif%22 font-size=%2214%22 font-weight=%22500%22 fill=%22%23f5f5f7%22%3ES%3Ctspan font-style=%22italic%22 fill=%22%23e2649d%22%3Ed%3C/tspan%3ES%3C/text%3E%3C/svg%3E";
+
+const WORK = [
+  ["celesta", "https://celesta-studio.netlify.app"],
+  ["velvetrope", "https://velvetrope-ihnv.netlify.app"],
+  ["lapse", "https://lapse-m48t.netlify.app"],
+];
+/** A headline ends in the magenta full stop, unless it already ends in punctuation. */
+const stop = (text) => (/[.!?]$/.test(text.trim()) ? "" : '<span class="stop">.</span>');
 
 const SUN = `<svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>`;
 const MOON = `<svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="currentColor"/></svg>`;
@@ -55,47 +64,55 @@ function page({ title, description, path, prefix, body, current, site }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#13110e">
+<meta name="theme-color" content="#0d0c0b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n<meta property="og:url" content="${esc(canonical)}">\n` : ""}<meta property="og:type" content="${path.startsWith("adr/") ? "article" : "website"}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:site_name" content="decisions">
 <meta name="twitter:card" content="summary">
-<link rel="preload" href="${prefix}fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${prefix}fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="${FAVICON}">
 <script>
   // Apply the saved theme before first paint (dark unless the visitor chose light).
   try { const t = localStorage.getItem("decisions-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
 </script>
+<link rel="stylesheet" href="${prefix}sds.css">
 <link rel="stylesheet" href="${prefix}style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="grain" aria-hidden="true"></div>
 
-<header class="top">
-  <a class="brand" href="${REPO}"><span class="mark" aria-hidden="true"></span>decisions</a>
-  <a class="crumb" href="${prefix}index.html">Decision records</a>
-  <nav class="links" aria-label="Site">
-    ${nav("index.html#how", "How to read", "how", "wide-only")}
-    ${nav("template.html", "Template", "template")}
-    <a href="${REPO}">GitHub</a>
-    <button type="button" class="theme" id="theme" aria-label="Switch to light mode" title="Light or dark">
-      <span class="sun" aria-hidden="true">${SUN}</span>
-      <span class="moon" aria-hidden="true">${MOON}</span>
-    </button>
-  </nav>
+<header class="sds-header">
+  <div class="wrap">
+    <a class="monogram" href="${AUTHOR}" aria-label="Sandesh de Silva">S<em>d</em>S</a>
+    <span class="slash" aria-hidden="true">/</span>
+    <a class="project" href="${REPO}">decisions</a>
+    <nav class="sds-nav" aria-label="Site">
+      ${nav("index.html", "Records", "index", "hide-sm")}
+      ${nav("index.html#how", "How it works", "how", "hide-sm")}
+      ${nav("template.html", "Template", "template")}
+      <a href="${REPO}">GitHub</a>
+      <button type="button" class="theme-toggle" id="theme" aria-label="Switch to light mode" title="Light or dark">
+        <span class="sun" aria-hidden="true">${SUN}</span>
+        <span class="moon" aria-hidden="true">${MOON}</span>
+      </button>
+    </nav>
+  </div>
 </header>
 
-<main id="main" tabindex="-1">
+<main id="main" class="wrap" tabindex="-1">
 ${body}
 </main>
 
-<footer>
-  <p>Built by <a href="${AUTHOR}">Sandesh de Silva</a>.</p>
-  <p>Source and history on <a href="${REPO}">GitHub</a>. Records are generic and contain no customer material.</p>
+<footer class="sds-footer">
+  <div class="wrap">
+    <a class="sig" href="${AUTHOR}">Sandesh <em>de</em> Silva<span class="stop">.</span></a>
+    <a href="${REPO}">GitHub</a>
+    ${WORK.map(([name, href]) => `<a href="${href}">${name}</a>`).join("\n    ")}
+    <span class="note">Records are generic and contain no customer material.</span>
+    <span class="route">VIE → ATL SFO OXF</span>
+  </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -154,7 +171,7 @@ ${renderSection(s.blocks, opts)}
   <article aria-labelledby="title">
     <header class="doc-head">
       <p class="kicker"><a href="${prefix}index.html">Decision records</a> · ADR ${esc(adr.number ?? "")}</p>
-      <h1 id="title">${esc(adr.title)}</h1>
+      <h1 id="title">${esc(adr.title)}${stop(adr.title)}</h1>
       <ul class="facts">${facts.join("")}</ul>
     </header>
     ${adr.summary ? `<div class="in-short"><p>In one line</p><p>${esc(adr.summary)}</p></div>` : ""}
@@ -166,7 +183,7 @@ ${parts.map((p) => p.html).join("\n")}
       ${next ? `<a class="later" href="${next.slug}.html" rel="next"><span>ADR ${esc(next.number)} →</span><strong>${esc(next.title)}</strong></a>` : ""}
     </nav>
   </article>
-  <aside class="toc" aria-label="On this page">
+  <aside class="toc glass sm" aria-label="On this page">
     <p>On this page</p>
     <ol>${parts.map((p) => `<li><a href="#${p.id}">${esc(p.heading)}</a></li>`).join("")}</ol>
     <p>Elsewhere</p>
@@ -200,33 +217,33 @@ function indexPage(adrs, site) {
     .join("\n  ");
 
   const body = `<section class="intro">
-  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Architecture and product decision records</p>
-  <h1>Decisions, with the <em>why</em> attached.</h1>
-  <p class="lede">Short records of platform and AI product calls: what forced the decision, what was chosen, and what it costs. Written so engineering partners can skim the reasoning, not just the outcome.</p>
+  <p class="eyebrow">Decision records</p>
+  <h1>I write down the <em>why</em><span class="stop">.</span></h1>
+  <p class="lede">Short records of the platform and AI product calls I make. What forced the decision, what I chose, what it costs. Partners can skim the reasoning, not just the outcome.</p>
   <div class="cta">
     <a class="btn primary" href="#records">Read the records</a>
-    <a class="btn" href="template.html">Use the template</a>
+    <a class="btn quiet" href="template.html">Use the template →</a>
   </div>
 </section>
 
 <ol class="steps" id="how" aria-label="How to read a record">
-  <li><span class="n" aria-hidden="true">1</span><span><strong>Context</strong>What forced a decision now, and the constraints it had to respect.</span></li>
-  <li><span class="n" aria-hidden="true">2</span><span><strong>Decision</strong>What was chosen, stated so it can be checked against later.</span></li>
-  <li><span class="n" aria-hidden="true">3</span><span><strong>Consequences</strong>What improves, what gets harder, and what to watch in production.</span></li>
+  <li><span class="n" aria-hidden="true">01</span><span><strong>Context</strong>What forced a decision now, and the constraints it had to respect.</span></li>
+  <li><span class="n" aria-hidden="true">02</span><span><strong>Decision</strong>What was chosen, stated so it can be checked against later.</span></li>
+  <li><span class="n" aria-hidden="true">03</span><span><strong>Consequences</strong>What improves, what gets harder, and what to watch in production.</span></li>
 </ol>
 
 <div class="section-head" id="records">
-  <h2>Records</h2>
+  <h2>Records<span class="stop">.</span></h2>
   <p>${adrs.length} decision${adrs.length === 1 ? "" : "s"} · oldest first</p>
 </div>
-<ol class="records" aria-label="Decision records">
+<ol class="records glass" aria-label="Decision records">
   ${records}
 </ol>
 
-<section class="next-card" aria-labelledby="next-h">
+<section class="next-card glass" aria-labelledby="next-h">
   <div>
-    <h2 id="next-h">Write the next one</h2>
-    <p>Every record follows one template. A check in CI keeps new records to its required sections and makes sure each one is listed in the index.</p>
+    <h2 id="next-h">Write the next one<span class="stop">.</span></h2>
+    <p>Every record follows one template. CI holds new records to its required sections and checks each one is listed in the index.</p>
   </div>
   <a class="btn primary" href="template.html">Open the template</a>
 </section>`;
@@ -254,28 +271,28 @@ function templatePage(md, site) {
     `<strong>Index</strong> A row in the README table linking to the new file.`,
   ];
   const body = `<section class="intro">
-  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Template</p>
-  <h1>Start a <em>record</em>.</h1>
-  <p class="lede">Copy the template, fill in each section, and open a pull request. Keep it short: one decision per record, in words a partner team can act on.</p>
+  <p class="eyebrow">Template</p>
+  <h1>Start a <em>record</em><span class="stop">.</span></h1>
+  <p class="lede">Copy the template, fill in each section, open a pull request. One decision per record, in words a partner team can act on.</p>
 </section>
 
 <div class="tpl">
-  <section class="card" aria-labelledby="src-h">
+  <section class="card glass" aria-labelledby="src-h">
     <div class="card-head">
       <h2 id="src-h">Markdown</h2>
       <div class="actions">
-        <button type="button" class="btn small primary" id="copy">Copy as Markdown</button>
-        <button type="button" class="btn small" id="download">Download .md</button>
+        <button type="button" class="btn sm primary" id="copy">Copy as Markdown</button>
+        <button type="button" class="btn sm" id="download">Download .md</button>
       </div>
     </div>
     <pre class="source" id="template-source" tabindex="0" aria-label="Template source">${esc(md)}</pre>
   </section>
   <div>
-    <section class="card" aria-labelledby="rules-h">
+    <section class="card glass" aria-labelledby="rules-h">
       <div class="card-head"><h2 id="rules-h">What CI checks</h2></div>
       <ul class="rules">${rules.map((r) => `<li><span class="tick" aria-hidden="true">✓</span><span>${r}</span></li>`).join("")}</ul>
     </section>
-    <section class="card prose rendered" aria-labelledby="preview-h">
+    <section class="card glass prose rendered" aria-labelledby="preview-h">
       <div class="card-head"><h2 id="preview-h">Preview</h2></div>
       ${render(md)}
     </section>
@@ -295,8 +312,8 @@ function templatePage(md, site) {
 
 function notFoundPage(site) {
   const body = `<section class="intro">
-  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Not found</p>
-  <h1>No record <em>here</em>.</h1>
+  <p class="eyebrow">Not found</p>
+  <h1>No record <em>here</em><span class="stop">.</span></h1>
   <p class="lede">The page may have moved. Every decision is listed on the index.</p>
   <div class="cta"><a class="btn primary" href="/">All records</a></div>
 </section>`;
