@@ -1,5 +1,32 @@
 /* decisions. A reading site on the SdS system (sds.css): New York headings, SF Pro body,
    a 66ch measure, a glass contents rail. Magenta is kept for section numbers and the full stop. */
+/* Site hue: jade. Every SdS site shares sds.css; each one tints the paper, glass,
+   halo, accent and its field of light with a hue of its own, so the sites stand apart. */
+:root {
+  --paper: #0a0e22;
+  --paper-2: #12172c;
+  --rule: #282f46;
+  --accent: #93dbb0;
+  --accent-soft: rgba(147, 219, 176, 0.14);
+  --focus: rgba(147, 219, 176, 0.6);
+  --halo-1: rgba(147, 219, 176, 0.14);
+  --halo-2: rgba(147, 219, 176, 0.07);
+  --glass-bg: linear-gradient(180deg, rgba(196, 235, 212, 0.075), rgba(147, 219, 176, 0.03));
+  --glass-border: rgba(201, 237, 216, 0.12);
+  --field-base: 220,243,230;
+  --field-rose: 147,219,176;
+}
+:root[data-theme="light"] {
+  --paper: #eaebe6;
+  --paper-2: #f6f6f2;
+  --accent: #256b41;
+  --accent-soft: rgba(37, 107, 65, 0.1);
+  --focus: rgba(37, 107, 65, 0.5);
+  --halo-1: rgba(37, 107, 65, 0.1);
+  --halo-2: rgba(37, 107, 65, 0.05);
+  --field-base: 21,49,48;
+  --field-rose: 37,107,65;
+}
 
 html { scroll-padding-top: 84px; scroll-behavior: smooth; }
 body { overflow-x: hidden; }
