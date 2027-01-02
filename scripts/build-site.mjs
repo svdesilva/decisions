@@ -19,7 +19,7 @@ const FAVICON =
 
 const WORK = [
   ["celesta", "https://celesta-studio.netlify.app"],
-  ["velvetrope", "https://velvetrope-ihnv.netlify.app"],
+  ["velvetrope", "https://tryvelvetrope.netlify.app"],
   ["lapse", "https://trylapse.netlify.app"],
 ];
 /** A headline ends in the magenta full stop, unless it already ends in punctuation. */
